@@ -1,0 +1,10 @@
+Server asks to client to call an LLM to fulfill a requested tool call
+Client has control whether to perform LLM call or not
+
+Six Sampling Steps:
+    - Server sends a sampling/createMessage request to the client
+    - Client reviews the request and may modify it
+    - Client triggers an LLM call
+    - Client reviews and post processes the LLM call
+    - Client sends the polished result back to the server
+    - Server uses the LLM response to complete the tool/function call

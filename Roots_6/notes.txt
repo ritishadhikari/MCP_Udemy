@@ -1,0 +1,5 @@
+Roots defines the operational boundaries of MCP servers.
+Specify one or more root entries in a list
+Each root includes a base URI used for organizing resources
+Helps structure and guide how resources are managed and accessed
+Prevents accidental access to resources outside the project scope

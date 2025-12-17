@@ -1,0 +1,53 @@
+import asyncio
+from dotenv import load_dotenv
+from fastmcp import Client
+from fastmcp.client.sampling import RequestContext, SamplingMessage, SamplingParams
+from fastmcp.client.transports import StreamableHttpTransport
+from langchain_core.messages import SystemMessage, HumanMessage
+from langchain_openai import ChatOpenAI
+
+load_dotenv()
+
+async def sampling_handler(
+        messages: list[SamplingMessage],
+        params: SamplingParams,
+        context: RequestContext
+) -> str:
+    print("Client Sampling Handler Invoked")
+    print(f"Received {len(messages)} message(s), params: {params}")
+
+    lc_msgs=[]
+    if params.systemPrompt:
+        print(f"Client Using System Prompt:{params.systemPrompt}")
+        lc_msgs.append(SystemMessage(content=params.systemPrompt))
+    
+    for idx, msg in enumerate(messages, start=1):
+        print(f"Client Message {idx} Content: {msg.content.text}")
+        lc_msgs.append(HumanMessage(content=msg.content.text))
+
+    llm=ChatOpenAI(model="gpt-4o-mini", 
+                   temperature=params.temperature or 0.0, 
+                   max_tokens=params.maxTokens or 64
+                   )
+    result=await llm.ainvoke(input=lc_msgs)
+    print(f"{result.content}")
+
+    return result.content
+
+async def main():
+    transport=StreamableHttpTransport(url="http://127.0.0.1:8000/mcp/")
+    client=Client(transport=transport, sampling_handler=sampling_handler)
+
+    code_snippet="""
+    def add (a:int, b:int) -> int:
+        return a+b
+    """
+
+    async with client:
+        result=await client.call_tool(name="generate_docstring", 
+                                      arguments={"code":code_snippet})
+        print(f"Generated Docstring:\n {result.content[0].text}")
+
+
+if __name__=="__main__":
+    asyncio.run(main())

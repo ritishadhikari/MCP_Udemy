@@ -1,0 +1,12 @@
+JSON RPC (Remote Procedure Call) Format:
+```
+    {
+        "jsonrpc": "2.0",  # protocol version
+        "method": "add",  # name of the function be be invoked
+        "params": [5,3],  # Arguments passed as an array or as a key value pair
+        "id": 1  # Unique identifier for the request (optional)
+    }
+```
+
+MCP extents JSON-RPC with a few additional conventions to make the protocol more robust 
+

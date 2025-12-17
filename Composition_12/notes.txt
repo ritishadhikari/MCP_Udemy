@@ -1,0 +1,4 @@
+Composition is the combination of multiple MCP servers (code level) into a single MCP server
+
+Allows modular structure for development (eg. different dev teams)
+
