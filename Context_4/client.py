@@ -1,17 +1,17 @@
 import asyncio
 
-import mcp.types as types
+from mcp.types import ServerNotification, ProgressNotification
 from fastmcp import Client
 from fastmcp.client.logging import LogMessage
 from fastmcp.client.transports import StreamableHttpTransport
 
 
 async def message_handler(msg):
-    if not isinstance(msg, types.ServerNotification):
+    if not isinstance(msg, ServerNotification):
         return
 
     root = msg.root
-    if isinstance(root, types.ProgressNotification):
+    if isinstance(root, ProgressNotification):
         p = root.params
         print(f"[Progress] {p.progress}/{p.total or '?'}")
 
@@ -38,7 +38,7 @@ async def main():
         # processed = [c.text for c in result]
         
         # v2.10+: result is a single CallToolResult object.
-        processed = result.data
+        processed = result.content[0].text
         print("→ Result:", processed)
 
 
