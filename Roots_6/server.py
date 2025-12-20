@@ -16,6 +16,7 @@ async def find_file(filename:str, ctx:Context) -> list[str]:
     matches: list[str]=[]
 
     for root in roots:
+        
         uri_str=str(root.uri)
         parsed_uri=urlparse(uri_str)
         if parsed_uri.scheme!="file":
