@@ -431,3 +431,6 @@ zipp==3.23.0
     # via importlib-metadata
 zstandard==0.25.0
     # via langsmith
+
+langchain_groq
+llmLlamaWithTools=llmLlama.bind_tools(tools=tools)

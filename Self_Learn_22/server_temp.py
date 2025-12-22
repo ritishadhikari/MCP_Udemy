@@ -13,6 +13,7 @@ def get_weather(city: str) -> str:
     Returns:
         str: Description of the current weather (mock data)
     """
+    print("Hitting in Temperature Tool")
     return "Sunny, 22°C"
 
 if __name__=="__main__":

@@ -6,7 +6,7 @@ mcp=FastMCP(name="get_addition", stateless_http=True)
     name="get_addition",
     description="Returns addition of two numbers"
 )
-def get_person_details(a:int, b:int) -> str:
+def add(a:int, b:int) -> str:
     """
     Args:
         a(int): The first of the two numbers to be added
@@ -14,6 +14,7 @@ def get_person_details(a:int, b:int) -> str:
     Returns:
         int: The addition of those two numbers
     """
+    print(f"Value of a: {a}, Value of b: {b}")
     return str(a+b)
 
 if __name__=="__main__":
