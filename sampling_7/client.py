@@ -14,6 +14,7 @@ async def sampling_handler(
         context: RequestContext
 ) -> str:
     print("Client Sampling Handler Invoked")
+    print(f"messages: {messages}")
     print(f"Received {len(messages)} message(s), params: {params}")
 
     lc_msgs=[]
