@@ -5,6 +5,7 @@ from langchain_mcp_adapters.client import MultiServerMCPClient
 from langgraph.prebuilt import create_react_agent
 
 
+
 load_dotenv()
 
 async def main():
@@ -21,6 +22,7 @@ async def main():
         }
     )
     tools=await client.get_tools()
+    print(tools)
 
     agent=create_react_agent(model="openai:gpt-4o-mini",
                              tools=tools)
