@@ -4,7 +4,6 @@ from fastmcp.server.middleware import Middleware, MiddlewareContext
 
 mcp = FastMCP(name="MiddlewareServer")
 
-
 class TimingMiddleware(Middleware):
     async def __call__(self, context: MiddlewareContext, call_next):
         t0 = time.perf_counter()
