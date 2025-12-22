@@ -10,8 +10,9 @@ async def add_with_confirmation(a: int, b: int, ctx: Context) -> int:
     if isinstance(resp, AcceptedElicitation):
         await ctx.info(message="Confirmed by User")
         return a+b
-    await ctx.info(message="Declined by user")
-    return 0
+    else:
+        await ctx.info(message="Declined by user")
+        return 0
 
 if __name__=="__main__":
     mcp.run(transport="streamable-http", host="127.0.0.1")
