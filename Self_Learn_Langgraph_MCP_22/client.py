@@ -34,10 +34,7 @@ async def main():
 
     llmOpenAI=ChatOpenAI(model="gpt-4o-mini")
     agent=llmOpenAI.bind_tools(tools=tools)
-    # print(f"agent: {agent}")
 
-    # agent=create_react_agent(model="openai:gpt-4o-mini",
-    #                          tools=tools)
     
     #################### LANGGRAPH STARTS #############################
     class BasicChatBot(TypedDict):
@@ -83,15 +80,6 @@ async def main():
     result=await app.ainvoke(input={"messages":HumanMessage(content=question)})
 
     print(f"result: {result['messages'][-1].content}")
-
-    # messages=result['messages']
-    # print(f"All Messages: {messages}")
-    # for msg in messages[::-1]:
-    #     if isinstance(msg,AIMessage):
-    #         print(f"Agent Response: {msg.content}")
-    #         break
-    #     else:
-    #         print("No AIMessage Found")
 
 if __name__=="__main__":
     asyncio.run(main=main())
